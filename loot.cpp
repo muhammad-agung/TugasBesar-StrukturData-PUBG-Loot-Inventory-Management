@@ -22,6 +22,49 @@ void insertBST(adrBST &root, adrBST p) {
         insertBST(root->right, p);
     }
 }
+Item makeItem(int id, string nama, string kategori, int berat) {
+    Item x = {id, nama, kategori, berat};
+    return x;
+}
+
+void createList(InventoryDLL &inv) {
+    inv.first = nullptr;
+    inv.last = nullptr;
+}
+
+adrDLL createElementDLL(Item x) {
+    adrDLL p = new NodeDLL;
+    p->info = x;
+    p->prev = nullptr;
+    p->next = nullptr;
+    return p;
+}
+
+void insertLastDLL(InventoryDLL &inv, adrDLL p) {
+    if (inv.first == nullptr) {
+        inv.first = p;
+        inv.last = p;
+    } else {
+        p->prev = inv.last;
+        inv.last->next = p;
+        inv.last = p;
+    }
+}
+
+void printInventory(InventoryDLL inv, Player p) {
+    cout << "\n--- BACKPACK (" << p.currentWeight << "/" << p.maxWeight
+         << " | HP: " << p.hp << "/100) ---\n";
+    if (inv.first == nullptr) {
+        cout << "Tas kosong.\n";
+        return;
+    }
+    adrDLL curr = inv.first;
+    while (curr != nullptr) {
+        cout << "[" << curr->info.id << "] " << curr->info.nama
+             << " (" << curr->info.kategori << ", Berat: " << curr->info.berat << ")\n";
+        curr = curr->next;
+    }
+}
 
 void printLoot(adrBST root) {
     if (root != nullptr) {
@@ -60,4 +103,51 @@ void deleteBST(adrBST &root, int id) {
             deleteBST(root->right, succ->info.id);
         }
     }
+}
+adrDLL searchDLL(InventoryDLL inv, int id) {
+    adrDLL curr = inv.first;
+    while (curr != nullptr) {
+        if (curr->info.id == id) return curr;
+        curr = curr->next;
+    }
+    return nullptr;
+}
+
+void deleteNodeDLL(InventoryDLL &inv, adrDLL p) {
+    if (p == nullptr) return;
+    if (p == inv.first && p == inv.last) {
+        inv.first = nullptr;
+        inv.last = nullptr;
+    } else if (p == inv.first) {
+        inv.first = p->next;
+        inv.first->prev = nullptr;
+    } else if (p == inv.last) {
+        inv.last = p->prev;
+        inv.last->next = nullptr;
+    } else {
+        p->prev->next = p->next;
+        p->next->prev = p->prev;
+    }
+    delete p;
+}
+void useHeal(InventoryDLL &inv, Player &p, int id) {
+    adrDLL found = searchDLL(inv, id);
+    if (found == nullptr || found->info.kategori != "Healing") {
+        cout << "Item Healing tidak valid.\n";
+        return;
+    }
+    p.hp += 30;
+    if (p.hp > 100) p.hp = 100;
+    p.currentWeight -= found->info.berat;
+    cout << "Menggunakan " << found->info.nama << ". HP sekarang: " << p.hp << "\n";
+    deleteNodeDLL(inv, found);
+}
+
+void upgradeBag(Player &p) {
+    if (p.maxWeight >= 200) {
+        cout << "Kapasitas tas sudah maksimal (200).\n";
+        return;
+    }
+    p.maxWeight += 50;
+    cout << "Tas di-upgrade! Kapasitas sekarang: " << p.maxWeight << "\n";
 }
