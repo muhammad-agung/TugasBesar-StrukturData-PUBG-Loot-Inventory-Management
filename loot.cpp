@@ -151,3 +151,32 @@ void upgradeBag(Player &p) {
     p.maxWeight += 50;
     cout << "Tas di-upgrade! Kapasitas sekarang: " << p.maxWeight << "\n";
 }
+void lootItem(adrBST &area, InventoryDLL &inv, Player &p, int id) {
+    adrBST found = searchBST(area, id);
+    if (found == nullptr) {
+        cout << "Item tidak ada di area.\n";
+        return;
+    }
+    if (p.currentWeight + found->info.berat > p.maxWeight) {
+        cout << "Tas penuh! Upgrade tas atau drop item lain.\n";
+        return;
+    }
+    Item diambil = found->info;
+    p.currentWeight += diambil.berat;
+    insertLastDLL(inv, createElementDLL(diambil));
+    deleteBST(area, id);
+    cout << diambil.nama << " masuk ke tas.\n";
+}
+
+void dropItem(adrBST &area, InventoryDLL &inv, Player &p, int id) {
+    adrDLL found = searchDLL(inv, id);
+    if (found == nullptr) {
+        cout << "Item tidak ada di tas.\n";
+        return;
+    }
+    Item dibuang = found->info;
+    p.currentWeight -= dibuang.berat;
+    deleteNodeDLL(inv, found);
+    insertBST(area, createNodeBST(dibuang));
+    cout << dibuang.nama << " di-drop ke area.\n";
+}
