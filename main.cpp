@@ -6,6 +6,7 @@ using namespace std;
 int main() {
     adrBST area;
     InventoryDLL bag;
+    Player player = {60, 100, 0};
 
     createTree(area);
     createList(bag);
@@ -16,8 +17,26 @@ int main() {
     insertBST(area, createNodeBST(makeItem(102, "AKM", "Weapon", 60)));
     insertBST(area, createNodeBST(makeItem(104, "First Aid", "Healing", 10)));
 
-    cout << "*TEST LOOT AREA (BST)*\n";
-    printLoot(area);
+    int pilih;
+    do {
+        cout << "\n= PUBG LOOT & INVENTORY =\n";
+        cout << "HP: " << player.hp << "/100 | Tas: " << player.currentWeight << "/" << player.maxWeight << "\n";
+        cout << "1. Lihat Loot Area (BST)\n";
+        cout << "2. Ambil Loot\n";
+        cout << "3. Lihat Backpack (DLL)\n";
+        cout << "4. Pakai Healing\n";
+        cout << "5. Upgrade Kapasitas Tas\n";
+        cout << "6. Drop Item\n";
+        cout << "0. Keluar\n";
+        cout << "Pilih: ";
+        cin >> pilih;
+
+        if (pilih == 1) {
+            cout << "\n- LOOT AREA -\n";
+            if (area == nullptr) cout << "Loot habis.\n";
+            else printLoot(area);
+        }
+    } while (pilih != 0);
 
     return 0;
 }
