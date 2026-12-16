@@ -19,6 +19,7 @@ int main() {
 
     int pilih, id;
     do {
+        cout << "\n=== PUBG LOOT & INVENTORY ===\n";
         cout << "HP: " << player.hp << "/100 | Tas: " << player.currentWeight << "/" << player.maxWeight << "\n";
         cout << "1. Lihat Loot Area (BST)\n";
         cout << "2. Ambil Loot\n";
