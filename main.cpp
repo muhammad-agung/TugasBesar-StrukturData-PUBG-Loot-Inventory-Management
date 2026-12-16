@@ -17,9 +17,8 @@ int main() {
     insertBST(area, createNodeBST(makeItem(102, "AKM", "Weapon", 60)));
     insertBST(area, createNodeBST(makeItem(104, "First Aid", "Healing", 10)));
 
-    int pilih;
+    int pilih, id;
     do {
-        cout << "\n= PUBG LOOT & INVENTORY =\n";
         cout << "HP: " << player.hp << "/100 | Tas: " << player.currentWeight << "/" << player.maxWeight << "\n";
         cout << "1. Lihat Loot Area (BST)\n";
         cout << "2. Ambil Loot\n";
@@ -31,10 +30,35 @@ int main() {
         cout << "Pilih: ";
         cin >> pilih;
 
-        if (pilih == 1) {
-            cout << "\n- LOOT AREA -\n";
-            if (area == nullptr) cout << "Loot habis.\n";
-            else printLoot(area);
+        switch (pilih) {
+            case 1:
+                cout << "\n--- LOOT AREA ---\n";
+                if (area == nullptr) cout << "Loot habis.\n";
+                else printLoot(area);
+                break;
+            case 2:
+                cout << "ID Loot: "; cin >> id;
+                lootItem(area, bag, player, id);
+                break;
+            case 3:
+                printInventory(bag, player);
+                break;
+            case 4:
+                cout << "ID Healing: "; cin >> id;
+                useHeal(bag, player, id);
+                break;
+            case 5:
+                upgradeBag(player);
+                break;
+            case 6:
+                cout << "ID Item di tas: "; cin >> id;
+                dropItem(area, bag, player, id);
+                break;
+            case 0:
+                cout << "Keluar.\n";
+                break;
+            default:
+                cout << "Menu tidak valid.\n";
         }
     } while (pilih != 0);
 
