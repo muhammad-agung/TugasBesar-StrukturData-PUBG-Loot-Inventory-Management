@@ -6,4 +6,4 @@ Program Studi S1 Informatika (IF-49-02 PJJ) — Telkom University
 
 
 1. **Muhammad Agung Ramadhan** (103042500030)
-2. **Yusuf Joelki Ardiansyah** (Isi NIM Yusuf)
+2. **Yusuf Joelki Ardiansyah** (103042500036)
